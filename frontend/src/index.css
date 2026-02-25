@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-feature-settings: "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==============================
+   SEO Readiness Checker UI Polish
+   Paste BELOW the Tailwind directives in src/index.css
+   ============================== */
+
+/* Better page background + subtle grid */
+body {
+  background:
+    radial-gradient(900px circle at 15% 10%, rgba(99, 102, 241, 0.10), transparent 55%),
+    radial-gradient(900px circle at 85% 20%, rgba(168, 85, 247, 0.10), transparent 55%),
+    radial-gradient(900px circle at 50% 90%, rgba(236, 72, 153, 0.10), transparent 60%),
+    linear-gradient(to bottom, rgb(248, 250, 252), rgb(241, 245, 249));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(600px circle at 50% 35%, black 55%, transparent 100%);
+}
+
+/* Nicer default typography */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Smoother focus behavior */
+:focus-visible {
+  outline: none;
+}
+
+/* Inputs: subtle depth + smoother focus */
+input[type="text"],
+input[type="url"],
+input {
+  transition: box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+input:focus {
+  box-shadow:
+    0 0 0 6px rgba(99, 102, 241, 0.10),
+    0 10px 30px rgba(2, 6, 23, 0.06);
+}
+
+/* Buttons: nicer hover + press */
+button {
+  transition: transform 120ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 28px rgba(2, 6, 23, 0.10);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0px);
+  box-shadow:
+    0 8px 18px rgba(2, 6, 23, 0.10);
+}
+
+/* Cards: add subtle “glass” feel */
+.ring-slate-200,
+.ring-slate-100 {
+  backdrop-filter: blur(8px);
+}
+
+/* Smooth card hover (applies to your report rows/cards) */
+.shadow-sm {
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.shadow-sm:hover {
+  box-shadow:
+    0 14px 34px rgba(2, 6, 23, 0.08);
+}
+
+/* Slightly nicer scrollbar (Chrome/Edge) */
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+  border: 2px solid rgba(241, 245, 249, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
